@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout – AuraBlend</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="sub.css?v=20261223">
+<link rel="stylesheet" href="v13.css?v=20261223">
+</head>
+<body data-page="checkout" id="top">
+<header class="nav onlight" id="nav">
+  <a href="index.html" class="brand"><span class="logo-ring"><img src="images/logo.png" alt="AuraBlend logo"></span><span class="bn"><span class="bnm">Aura<b>Blend</b></span><small>Natural goodness</small></span></a>
+  <nav class="links" id="links"><a href="index.html">Home</a><a href="products.html">Products</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></nav>
+  <div class="nav-r"><button class="cart-btn" id="cartBtn" aria-label="Open cart">🛒 <em>Add to Cart</em> <span id="cartCount">0</span></button><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button></div>
+</header>
+<main class="subpg"><div class="wrap">
+  <div class="subhero"><p class="eyebrow">Checkout</p><h1>Almost <em>there</em></h1><p class="lead">Enter your delivery details to place the order.</p></div>
+  <form class="co" id="coForm" novalidate>
+    <div class="co-card">
+      <h3>Delivery details</h3>
+      <div class="co-grid">
+        <div class="finput-group"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" maxlength="100"><span class="err"></span></div>
+        <div class="finput-group"><label for="fPhone">Mobile number</label><input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"><span class="err"></span></div>
+        <div class="finput-group full"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"><span class="err"></span></div>
+        <div class="finput-group full"><label for="fAddr">Full address</label><textarea id="fAddr" name="address" rows="3" maxlength="300" autocomplete="street-address" placeholder="House no., street, area, landmark"></textarea><span class="err"></span></div>
+        <div class="finput-group"><label for="fState">State</label><select id="fState" name="state"><option value="">Select state</option></select><span class="err"></span></div>
+        <div class="finput-group"><label for="fCity">City</label><input id="fCity" name="city" autocomplete="address-level2" maxlength="60"><span class="err"></span></div>
+        <div class="finput-group"><label for="fPin">Pincode</label><input id="fPin" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6"><span class="err"></span></div>
+      </div>
+      <div class="gps"><button type="button" class="btn ghost-btn dk" id="gpsBtn">📍 Use my current location</button><small id="gpsMsg">Optional – share your location to help us find you. You can always type your address instead.</small></div>
+      <button class="btn gold full" id="placeBtn" type="submit">Place order →</button>
+    </div>
+    <aside class="co-card co-sum" id="coSum"></aside>
+  </form>
+  <div id="coDone"></div>
+</div></main>
+<div class="order-band"><div><h3>Taste the goodness today</h3><p>Fresh jars, delivered pan-India.</p></div><a href="products.html" class="btn gold">Order Now →</a></div>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a href="admin/login.html" class="foot-logo" aria-label="Admin login" title="AuraBlend"><span class="logo-ring huge"><img src="images/logo.png" alt="AuraBlend"></span></a>
+      <h3>AuraBlend™</h3>
+      <p>Natural goodness for a healthier tomorrow</p>
+      <div class="foot-badges">
+        <span>🌿 Natural</span>
+        <span>🇮🇳 Made in India</span>
+        <span>✅ FSSAI</span>
+        <span>🚫 No Preservatives</span>
+      </div>
+    </div>
+    <div class="foot-links"><h4>Quick Links</h4><a href="index.html">Home</a><a href="index.html#ingredients">Ingredients</a><a href="products.html">Products</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></div>
+    <div class="foot-product">
+      <h4>Product</h4>
+      <p>Moringa Seed Choco Spread</p>
+      <p>200 g · Glass Jar</p>
+      <p>Shelf life: 6 months (unopened)</p>
+      <p>Store in cool, dry place</p>
+      <div class="foot-cert">
+        <img src="images/logo.png" alt="AuraBlend" style="width:36px;border-radius:50%;background:#fff;padding:3px">
+        <span>FSSAI Compliant · Export Ready</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom"><a href="#top" class="totop">↑ Back to top</a>
+    <p>© 2026 AuraBlend™. All rights reserved. | Moringa Seed Choco Spread</p>
+  </div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head"><h3>Your cart</h3><button id="closeCart" aria-label="Close">✕</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot">
+    <div class="total sub"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+    <div class="total">Total <b id="total">₹0</b></div>
+    <a href="checkout.html" class="btn gold full" id="checkout">Proceed to Checkout →</a>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="common.js?v=20261223"></script>
+<script src="checkout.js?v=20261223"></script>
+</body>
+</html>

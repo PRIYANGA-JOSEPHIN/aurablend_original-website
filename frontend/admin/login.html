@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin Login – AuraBlend</title>
+<link rel="icon" href="../images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="login">
+<a href="../index.html" class="btn ghost sm" style="position:absolute;top:18px;left:18px">← Back to website</a>
+<form id="lf" novalidate>
+  <img src="../images/logo.png" alt="AuraBlend">
+  <h1>Admin Login</h1>
+  <label>Username or email<input name="identifier" type="text" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn">Sign in</button>
+</form>
+<script>
+const f = document.getElementById('lf'), err = document.getElementById('err');
+if (sessionStorage.getItem('ab_admin')) location.replace('./');
+f.onsubmit = async e => {
+  e.preventDefault(); err.textContent = '';
+  const b = f.querySelector('button'); b.disabled = true;
+  try {
+    const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ identifier: f.identifier.value, password: f.password.value }) });
+    const d = await r.json().catch(() => null);
+    if (!d) throw new Error('Open this page from the server link shown in the terminal (http://localhost:5000/admin/login.html), not from Live Server.');
+    if (!r.ok) throw new Error(d.errors?.[0]?.message || d.message || 'Login failed');
+    sessionStorage.setItem('ab_admin', d.token); sessionStorage.setItem('ab_admin_name', d.admin.name); sessionStorage.setItem('ab_admin_user', d.admin.username);
+    location.replace('./');
+  } catch (x) { err.textContent = x instanceof TypeError ? 'Cannot reach the server' : x.message; b.disabled = false; }
+};
+</script>
+</body>
+</html>

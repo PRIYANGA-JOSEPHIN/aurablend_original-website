@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin – AuraBlend</title>
+<link rel="icon" href="../images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="../index.html" target="_blank"><img src="../images/logo.png" alt=""><span>Aura<b>Blend</b><small>Admin</small></span></a>
+    <nav id="tabs">
+      <button data-tab="dash" class="on">📊 Dashboard</button>
+      <button data-tab="products">🫙 Products</button>
+      <button data-tab="orders">📦 Orders</button>
+      <button data-tab="gallery">🖼️ Gallery</button>
+      <button data-tab="settings">⚙️ Settings</button>
+    </nav>
+    <button class="out" id="logout">⎋ Logout</button>
+  </aside>
+  <main>
+    <header class="top"><h1 id="title">Dashboard</h1><span id="who"></span></header>
+
+    <section id="dash">
+      <div class="stats" id="stats"></div>
+      <div class="card"><h2>Recent orders</h2><div id="recent"></div></div>
+    </section>
+
+    <section id="products" hidden>
+      <div class="bar"><span>Products shown on the Products page</span><span class="sp"></span><button class="btn" id="addOffer">+ Add product</button></div>
+      <div class="card" id="flist"></div>
+      <h2>Jar stock &amp; gift items</h2>
+      <p style="font-size:13px;margin-bottom:8px">Pack products above share the stock of the main jar listed here.</p>
+      <div class="bar">
+        <select id="pfilter"><option value="">All products</option><option value="active">Available</option><option value="hidden">Hidden</option><option value="low">Low stock (≤ 5)</option><option value="out">Out of stock</option></select>
+        <input id="psearch" type="search" placeholder="Search product name or category">
+        <span class="sp"></span><button class="btn" id="addProduct">+ Add other item</button>
+      </div>
+      <div class="card" id="plist"></div>
+    </section>
+
+    <section id="orders" hidden>
+      <div class="bar">
+        <select id="ofilter"><option value="">All statuses</option><option value="ACTIVE">Active (not cancelled)</option><option>PENDING</option><option>CONFIRMED</option><option>PROCESSING</option><option>SHIPPED</option><option>DELIVERED</option><option>CANCELLED</option></select>
+        <select id="opay"><option value="">All payments</option><option>PENDING</option><option>PAID</option><option>FAILED</option></select>
+        <input id="osearch" type="search" placeholder="Search order no., name, phone, email">
+      </div>
+      <div class="card"><div id="olist"></div>
+        <div class="pager"><button class="btn sm ghost" id="prev">← Prev</button><span id="pageinfo"></span><button class="btn sm ghost" id="next">Next →</button></div>
+      </div>
+    </section>
+
+    <section id="gallery" hidden>
+      <div class="bar"><span class="sp"></span><button class="btn" id="addGalleryImg">+ Add image</button></div>
+      <div class="card"><div class="gallery-grid" id="glist"></div></div>
+    </section>
+
+    <section id="settings" hidden>
+      <div class="card">
+        <h2>Admin account</h2>
+        <form id="aform" class="acc" novalidate>
+          <label>Name<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Username<input name="username" autocomplete="username" minlength="3" maxlength="30" required></label>
+          <label>New password (leave blank to keep current)<input name="newPassword" type="password" autocomplete="new-password" maxlength="72" placeholder="Min 10 chars, upper, lower, number"></label>
+          <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" maxlength="72"></label>
+          <label>Current password (required)<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <p class="err" id="aerr" role="alert"></p>
+          <button class="btn" id="asave">Update account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="pdlg">
+  <form id="pform">
+    <h3 id="ptitle">Add product</h3>
+    <label>Name<input name="name" maxlength="120" required></label>
+    <div class="two">
+      <label>Price (₹)<input name="price" type="number" min="1" step="0.01" required></label>
+      <label>Stock<input name="stock" type="number" min="0" step="1" required></label>
+    </div>
+    <div class="two">
+      <label>Category<input name="category" maxlength="60" required></label>
+      <label>Badge (optional)<input name="badge" maxlength="30" placeholder="e.g. New"></label>
+    </div>
+    <label>Short label (optional)<input name="tag" maxlength="80" placeholder="e.g. 200 g glass jar"></label>
+    <label>Description<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+    <div class="lbl">Image
+      <div class="bar" style="margin:0">
+        <img class="prev" id="pprev" alt="" hidden>
+        <input name="image" placeholder="uploads/… or https://…" style="flex:1;min-width:140px">
+        <label class="btn ghost sm" style="cursor:pointer;display:inline-block">Upload &amp; crop<input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" hidden></label>
+      </div>
+      <div class="crop-wrap" id="pcropWrap" hidden>
+        <canvas class="crop-canvas" id="pcanvas" width="400" height="300"></canvas>
+        <p style="font-size:12px;color:#888;margin:6px 0 0">Drag to reposition, use the slider to zoom/crop. The crop is applied when you save.</p>
+        <input type="range" class="crop-zoom" id="pzoom" min="1" max="3" step="0.01" value="1">
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" name="isActive"> Available on website</label>
+    <p class="err" id="perr" role="alert"></p>
+    <div class="bar" style="justify-content:flex-end;margin:0"><button type="button" class="btn ghost" id="pcancel">Cancel</button><button class="btn" id="psave">Save product</button></div>
+  </form>
+</dialog>
+
+<dialog id="fdlg">
+  <form id="fform">
+    <h3 id="ftitle">Add product</h3>
+    <label>Product name<input name="name" maxlength="80" required></label>
+    <div class="two"><label>Number of jars<input name="quantity" type="number" min="1" max="50" step="1" required></label>
+      <label>Total weight<input name="weight" maxlength="20" placeholder="e.g. 400 g"></label></div>
+    <div class="two"><label>MRP (₹)<input name="mrp" type="number" min="1" step="0.01"></label>
+      <label>Selling price (₹)<input name="price" type="number" min="1" step="0.01" placeholder="Blank = coming soon"></label></div>
+    <div class="two"><label>Offer badge discount %<input name="discountPercentage" type="number" min="0" max="99" step="0.01"></label>
+      <label>Display order<input name="sortOrder" type="number" min="0" max="999" step="1"></label></div>
+    <p id="factual" style="font-size:12px"></p>
+    <label>Description<textarea name="description" rows="3" maxlength="500"></textarea></label>
+    <div class="lbl">Image
+      <div class="bar" style="margin:0"><img class="prev" id="fthumb" alt="" hidden><input name="image" placeholder="uploads/… or images/…" style="flex:1;min-width:140px">
+        <label class="btn ghost sm" style="cursor:pointer;display:inline-block">Upload image<input type="file" id="ffile" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+    </div>
+    <label class="chk"><input type="checkbox" name="isActive"> Enabled (shown on website)</label>
+    <label class="chk"><input type="checkbox" name="isFeatured"> Best value (highlighted)</label>
+    <div class="lbl">Preview<div id="fprev"></div></div>
+    <p class="err" id="ferr" role="alert"></p>
+    <div class="bar" style="justify-content:flex-end;margin:0"><button type="button" class="btn ghost" id="fcancel">Cancel</button><button class="btn" id="fsave">Save product</button></div>
+  </form>
+</dialog>
+
+<dialog id="cdlg">
+  <div class="dbody">
+    <h3>Crop image</h3>
+    <div class="bar" style="margin:0" id="cratios">
+      <button type="button" class="btn sm ghost" data-ratio="1.25">5:4 (card)</button><button type="button" class="btn sm ghost" data-ratio="1">1:1</button>
+      <button type="button" class="btn sm ghost" data-ratio="1.3333">4:3</button><button type="button" class="btn sm ghost" data-ratio="0.8">4:5</button>
+    </div>
+    <div class="crop-wrap"><canvas class="crop-canvas" id="ccanvas"></canvas>
+      <input type="range" class="crop-zoom" id="czoom" min="1" max="4" step="0.01" aria-label="Zoom">
+      <p style="font-size:12px">Drag to reposition. The frame above is exactly what will be saved.</p></div>
+    <div class="bar" style="justify-content:flex-end;margin:0"><button type="button" class="btn ghost" id="ccancel">Cancel</button><button type="button" class="btn" id="cok">Use this image</button></div>
+  </div>
+</dialog>
+
+<dialog id="gdlg">
+  <form id="gform">
+    <h3>Add gallery image</h3>
+    <div class="crop-wrap">
+      <input type="file" id="gfile" accept="image/jpeg,image/png,image/webp">
+      <canvas class="crop-canvas" id="gcanvas" width="400" height="300" hidden></canvas>
+      <p style="font-size:12px;color:#888;margin:6px 0 0">Drag to reposition, use the slider to zoom/crop before saving.</p>
+      <input type="range" class="crop-zoom" id="gzoom" min="1" max="3" step="0.01" value="1" hidden>
+    </div>
+    <label>Caption (optional)<input name="caption" maxlength="120"></label>
+    <p class="err" id="gerr" role="alert"></p>
+    <div class="bar" style="justify-content:flex-end;margin:0"><button type="button" class="btn ghost" id="gcancel">Cancel</button><button class="btn" id="gsave">Save image</button></div>
+  </form>
+</dialog>
+
+<dialog id="odlg"><div class="dbody" id="obody"></div></dialog>
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>

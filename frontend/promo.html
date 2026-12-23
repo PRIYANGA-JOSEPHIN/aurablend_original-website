@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuraBlend — Promo Animation</title>
+<link rel="icon" href="images/logo.png">
+<style>
+  :root{
+    --choco:#2a150d; --choco2:#1a0c07; --gold:#e3b665; --gold2:#f0c46a;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:#0a0503;overflow:hidden;font-family:Poppins,Arial,sans-serif}
+
+  /* ---- section 1: clip 1 -> clip 2, full-bleed across the whole screen ---- */
+  .clipStage{
+    position:fixed; inset:0; width:100vw; height:100vh; height:100svh;
+    background:#0a0503; z-index:10; opacity:0; transition:opacity .5s ease; pointer-events:none;
+  }
+  .clipStage.on{ opacity:1; }
+  /* each clip is two layers so the screen is always fully covered (no black
+     bars on desktop or mobile) without cropping or over-zooming the real clip:
+     a blurred full-bleed backdrop behind a sharp, fully-visible foreground */
+  .clipPair{ position:absolute; inset:0; opacity:0; }
+  .clipPair.show{ opacity:1; }
+  .clip-bg{ position:absolute; inset:-6%; width:112%; height:112%; object-fit:cover;
+    filter:blur(38px) brightness(.55) saturate(1.15); }
+  .clip-fg{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    filter:drop-shadow(0 24px 50px #000a); }
+  #clip1Pair.slide-in-ready{ transform:translateX(4%); }
+  #clip1Pair.slide-in{ transform:translateX(0); transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+
+  /* ---- section 1 continued: bottle filling (jar) phase, centered card ---- */
+  .promo-screen{
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    width:100vw; height:100vh; height:100svh;
+    opacity:0; transition:opacity .5s ease; pointer-events:none; background:radial-gradient(ellipse at 50% 30%,#3a1f12 0%,#1a0c07 70%);
+  }
+  .promo-screen.on{ opacity:1; }
+  .promo-card{
+    position:relative;
+    width:min(480px,88vw);
+    aspect-ratio:1/1;
+    max-height:min(480px,62svh);
+    display:flex; align-items:center; justify-content:center;
+  }
+  @media(max-width:520px){
+    .promo-card{ width:92vw; max-height:46svh; }
+  }
+
+  .glow{
+    position:absolute; inset:-10%; border-radius:50%;
+    background:radial-gradient(circle,#f0c46a33 0%,transparent 70%);
+    filter:blur(10px); animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(.92);opacity:.6}50%{transform:scale(1.05);opacity:1}}
+
+  .phase{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity .7s ease; pointer-events:none;
+  }
+  .phase.on{ opacity:1; }
+
+  /* ---- bottle filling (jar) phase ---- */
+  #phaseFill{ flex-direction:column; }
+  .jarWrap{ position:relative; width:62%; height:88%; margin:0 auto; }
+  .jarWrap img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  #jarEmpty{ z-index:1; }
+  #jarFull{ z-index:2; clip-path:inset(100% 0 0 0); transition:clip-path 2.6s cubic-bezier(.4,0,.2,1); }
+  #phaseFill.on #jarFull.fill{ clip-path:inset(4% 0 0 0); }
+  .pour{ position:absolute; top:-38%; left:50%; transform:translateX(-50%); width:70%; z-index:3;
+    opacity:0; transition:opacity .4s ease; }
+  #phaseFill.on .pour.show{ opacity:1; }
+  .drip{ position:absolute; top:18%; left:50%; width:10px; height:0; background:linear-gradient(#6a3820,#3a1b0d);
+    border-radius:0 0 6px 6px; transform:translateX(-50%); opacity:0; }
+  #phaseFill.on .drip.run{ animation:dripFall 2.6s ease-in forwards; }
+  @keyframes dripFall{ 0%{height:0;opacity:1;top:14%} 70%{height:46%;opacity:1} 100%{height:46%;opacity:0} }
+
+  .promo-label{
+    position:absolute; left:0; right:0; bottom:6%; text-align:center; color:var(--gold2);
+    font:600 .82rem/1.3 Poppins,sans-serif; letter-spacing:.06em; text-transform:uppercase;
+    opacity:0; transition:opacity .6s ease;
+  }
+  .promo-label.on{ opacity:1; }
+
+  .brandband{
+    position:fixed; top:4%; left:0; right:0; text-align:center; color:var(--gold2);
+    font:700 clamp(1.3rem,4vw,2rem) "Cormorant Garamond",Georgia,serif; letter-spacing:.03em;
+    z-index:5; opacity:0; transition:opacity .5s ease; pointer-events:none;
+  }
+  .brandband.on{ opacity:1; }
+  .brandband small{ display:block; margin-top:4px; font:500 .72rem Poppins,sans-serif; color:#e9d6ad; letter-spacing:.12em; text-transform:uppercase; opacity:.8; }
+</style>
+</head>
+<body>
+
+<div class="brandband" id="brandband">AuraBlend<small>Nourishing nature · Enriching life</small></div>
+
+<!-- section 1, part A: clip 1 -> clip 2, covering the entire screen, nothing else on it -->
+<div class="clipStage" id="clipStage">
+  <div class="clipPair" id="clip1Pair">
+    <video class="clip-bg" id="clip1Bg" src="images/animations/clip1.mp4" muted playsinline autoplay preload="auto"></video>
+    <video class="clip-fg" id="clip1Video" src="images/animations/clip1.mp4" muted playsinline autoplay preload="auto"></video>
+  </div>
+  <div class="clipPair" id="clip2Pair">
+    <video class="clip-bg" id="clip2Bg" src="images/animations/clip2.mp4" muted playsinline preload="auto"></video>
+    <video class="clip-fg" id="clip2Video" src="images/animations/clip2.mp4" muted playsinline preload="auto"></video>
+  </div>
+</div>
+
+<!-- section 1, part B: the bottle fills with spread (unchanged) -->
+<div class="promo-screen" id="promoScreen">
+  <div class="promo-card">
+    <div class="glow"></div>
+
+    <div class="phase on" id="phaseFill">
+      <div class="jarWrap">
+        <img id="jarEmpty" src="images/jar_empty.webp" alt="">
+        <img id="jarFull" src="images/jar.webp" alt="AuraBlend jar filling with Moringa Seed Choco Spread">
+        <img class="pour" id="pourImg" src="images/new/proc-4-pour.webp" alt="">
+        <span class="drip" id="drip1" style="left:46%"></span>
+        <span class="drip" id="drip2" style="left:56%;animation-delay:.3s"></span>
+      </div>
+    </div>
+
+    <div class="promo-label" id="lbl3">Bottled fresh — zero preservatives</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const clipStage   = document.getElementById('clipStage');
+  const promoScreen = document.getElementById('promoScreen');
+  const brandband   = document.getElementById('brandband');
+  const fillPhase   = document.getElementById('phaseFill');
+
+  const clip1Pair  = document.getElementById('clip1Pair');
+  const clip2Pair  = document.getElementById('clip2Pair');
+  const clip1Video = document.getElementById('clip1Video');
+  const clip2Video = document.getElementById('clip2Video');
+  const clip1Bg    = document.getElementById('clip1Bg');
+  const clip2Bg    = document.getElementById('clip2Bg');
+
+  const jarFull = document.getElementById('jarFull');
+  const pourImg = document.getElementById('pourImg');
+  const drip1   = document.getElementById('drip1');
+  const drip2   = document.getElementById('drip2');
+  const lbl3    = document.getElementById('lbl3');
+
+  const FILL_MS = 6500;  // bottle-filling phase
+  const HOLD_MS = 2000;  // pause on the full jar before looping back
+  const CLIP_SAFETY_MS = 7000; // so a slow/broken clip never blocks the sequence
+
+  // retry play() on first interaction, in case autoplay was blocked
+  const retryPlay = () => [clip1Video, clip2Video, clip1Bg, clip2Bg].forEach(v => { if (v.paused) v.play().catch(() => {}); });
+  ['pointerdown', 'touchstart', 'keydown'].forEach(evt => document.addEventListener(evt, retryPlay, { passive: true }));
+
+  let timers = [];
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+
+  /* ---- part A: clip 1, slides in from the right, full screen, then clip 2 ---- */
+  function showClip1(){
+    clearTimers();
+    clip2Video.pause(); clip2Bg.pause(); clip2Pair.classList.remove('show');
+    promoScreen.classList.remove('on');
+    brandband.classList.remove('on');
+
+    clipStage.classList.add('on');
+    clip1Pair.classList.remove('slide-in'); clip1Pair.classList.remove('show');
+    clip1Pair.classList.add('slide-in-ready');
+    clip1Video.currentTime = 0; clip1Bg.currentTime = 0;
+    clip1Video.play().catch(() => {}); clip1Bg.play().catch(() => {});
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      clip1Pair.classList.remove('slide-in-ready');
+      clip1Pair.classList.add('slide-in', 'show');
+    }));
+
+    clip1Video.addEventListener('ended', showClip2, { once: true });
+    at(CLIP_SAFETY_MS, showClip2);
+  }
+
+  function showClip2(){
+    clearTimers();
+    clip1Video.pause(); clip1Bg.pause();
+    clip1Pair.classList.remove('show');
+    clip2Pair.classList.add('show');
+    clip2Video.currentTime = 0; clip2Bg.currentTime = 0;
+    clip2Video.play().catch(() => {}); clip2Bg.play().catch(() => {});
+    clip2Video.addEventListener('ended', showFill, { once: true });
+    at(CLIP_SAFETY_MS, showFill);
+  }
+
+  /* ---- part B: the bottle fills with spread ---- */
+  function resetFill(){
+    jarFull.classList.remove('fill');
+    pourImg.classList.remove('show');
+    drip1.classList.remove('run');
+    drip2.classList.remove('run');
+    lbl3.classList.remove('on');
+    void jarFull.offsetWidth;
+  }
+
+  function showFill(){
+    clearTimers();
+    clip2Video.pause(); clip2Bg.pause(); clip2Pair.classList.remove('show');
+    clipStage.classList.remove('on');
+    resetFill();
+    promoScreen.classList.add('on');
+    brandband.classList.add('on');
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      jarFull.classList.add('fill');
+      pourImg.classList.add('show');
+      drip1.classList.add('run');
+      drip2.classList.add('run');
+      lbl3.classList.add('on');
+    }));
+
+    at(FILL_MS + HOLD_MS, showClip1);
+  }
+
+  showClip1();
+})();
+</script>
+</body>
+</html>

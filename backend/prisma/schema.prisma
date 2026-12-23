@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Neon pooled connection (app)
+  directUrl = env("DIRECT_URL")   // Neon direct connection (migrations)
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  slug        String      @unique // matches frontend PRODUCTS id: "jar", "gift"
+  sku         String      @unique
+  name        String
+  tag         String?
+  badge       String?
+  description String?
+  weight      String?
+  packaging   String?
+  category    String      @default("Food Products")
+  price       Decimal     @db.Decimal(10, 2)
+  stock       Int         @default(0)
+  image       String?
+  images      String[]
+  highlights  String[]
+  isActive    Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+  offers      ProductOffer[]
+
+  @@map("products")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  orders       Order[]
+
+  @@map("users")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  name         String
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admins")
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  orderNumber     String        @unique
+  userId          String?       // null for guest checkout
+  user            User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName    String
+  email           String
+  phone           String
+  deliveryAddress String
+  state           String
+  city            String
+  pincode         String
+  latitude        Float?        // optional GPS capture
+  longitude       Float?
+  totalAmount     Decimal       @db.Decimal(10, 2)
+  paymentStatus   PaymentStatus @default(PENDING)
+  orderStatus     OrderStatus   @default(PENDING)
+  invoiceNumber   String?
+  invoicePath     String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  items           OrderItem[]
+  payments        Payment[]
+
+  @@index([userId])
+  @@index([email])
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName String  // snapshot at purchase time
+  unitPrice   Decimal @db.Decimal(10, 2) // snapshot at purchase time
+  quantity    Int
+  unitsPerPack Int    @default(1) // jars per pack, used to restore stock on cancel
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  image     String // "uploads/xxx.jpg" or full URL
+  caption   String?
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("gallery_images")
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  order             Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  razorpayOrderId   String?       @unique
+  razorpayPaymentId String?       @unique
+  razorpaySignature String?
+  amount            Decimal       @db.Decimal(10, 2)
+  method            String?
+  status            PaymentStatus @default(PENDING)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([orderId])
+  @@map("payments")
+}
+
+// Quantity based offers (1 jar, 2 jars ...) of a product. Managed from Admin > Offers.
+model ProductOffer {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name        String
+  quantity    Int // jars in one pack
+  image       String?
+  price       Decimal? @db.Decimal(10, 2) // null = not on sale yet
+  mrp         Decimal? @db.Decimal(10, 2)
+  badgeText   String?
+  weight      String? // total net weight, e.g. "400 g"
+  discountPercentage Decimal? @db.Decimal(5, 2) // promo badge only, never changes price
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  isFeatured  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([productId])
+  @@map("product_offers")
+}

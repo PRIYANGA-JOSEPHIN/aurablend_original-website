@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuraBlend – Moringa Seed Choco Spread</title>
+<meta name="description" content="Six natural ingredients. One spread. Moringa Seed Choco Spread by AuraBlend – FSSAI compliant, export-ready.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="sub.css?v=20261223">
+<link rel="stylesheet" href="extra.css?v=20261223">
+<link rel="stylesheet" href="v13.css?v=20261223">
+<link rel="stylesheet" href="section3.css?v=20261223">
+<link rel="stylesheet" href="benefits.css?v=20261223">
+<link rel="stylesheet" href="enjoy.css?v=20261223">
+<link rel="stylesheet" href="upgrade.css?v=20261223">
+</head>
+<body class="locked" data-page="home">
+<div class="progress" id="progress"></div>
+
+<header class="nav onlight" id="nav">
+  <a href="index.html" class="brand"><span class="logo-ring"><img src="images/logo.png" alt="AuraBlend logo"></span><span class="bn"><span class="bnm">Aura<b>Blend</b></span><small>Natural goodness</small></span></a>
+  <nav class="links" id="links"><a href="index.html" class="act">Home</a><a href="products.html">Products</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></nav>
+  <div class="nav-r"><button class="cart-btn" id="cartBtn" aria-label="Open cart">🛒 <em>Add to Cart</em> <span id="cartCount">0</span></button><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button></div>
+</header>
+
+<!-- shared knife artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4a"/><stop offset=".45" stop-color="#8f4f24"/><stop offset="1" stop-color="#4e2610"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset=".5" stop-color="#b9c0c6"/><stop offset="1" stop-color="#7f868e"/></linearGradient>
+  <symbol id="knifeArt" viewBox="0 0 320 64">
+    <path d="M6 24 Q2 32 6 40 Q8 46 16 46 L128 49 L128 15 L16 18 Q8 18 6 24Z" fill="url(#gWood)"/>
+    <path d="M14 25 Q60 21 124 23" stroke="#ffffff66" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M14 39 Q60 42 124 41" stroke="#2a110566" stroke-width="2.5" fill="none"/>
+    <circle cx="34" cy="32" r="2.6" fill="#e6c27a"/><circle cx="72" cy="32.6" r="2.6" fill="#e6c27a"/>
+    <rect x="126" y="13" width="14" height="38" rx="3" fill="url(#gSteel)"/>
+    <path d="M140 18 L236 20 Q300 22 316 36 Q300 52 236 50 L140 46 Z" fill="url(#gSteel)"/>
+    <path d="M148 25 L252 27" stroke="#fff" stroke-opacity=".75" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<!-- PAGE 1 : HERO -->
+<section class="page hero" id="home">
+  <div class="flood" id="flood"><div class="body"></div><svg class="edge" id="edge" viewBox="0 0 180 800" preserveAspectRatio="none"></svg></div>
+  <button class="skip" id="skip">Skip ›</button>
+
+  <div class="stage" id="stage">
+    <div class="jar-box" id="jarBox" style="opacity:0">
+      <div class="ghost"><i class="lid"></i></div>
+      <div class="reveal" id="reveal">
+        <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 Q 75 0 150 20 T 300 20 T 450 20 T 600 20 T 750 20 T 900 20 T 1050 20 T 1200 20 V40 H0Z"/></svg>
+        <img src="images/jar.webp" alt="AuraBlend Moringa Seed Choco Spread 200 g jar">
+      </div>
+      <div class="shine"></div>
+    </div>
+    <div class="nuts" id="nuts"></div>
+    <div class="burst" id="burst"></div>
+    <div class="promoPulse" id="promoPulse"><span>100% Natural</span><b>Zero Preservatives</b></div>
+    <div class="pname" id="pname" aria-hidden="true"><span id="pn1">Moringa Seed</span><b id="pn2">Choco Spread</b></div>
+  </div>
+
+  <!-- kept OUTSIDE #stage on purpose: #stage gets a CSS transform from JS to centre the
+       jar during the intro, and position:fixed children of a transformed ancestor are
+       anchored to that ancestor instead of the real viewport. Living here, #procStage's
+       "fixed" positioning is always relative to the actual screen, so the box-reveal /
+       grinder video are genuinely centred full-screen on desktop and mobile alike. -->
+  <div class="procStage" id="procStage">
+    <!-- Scene 1: brief luxury 3D-studio intro (arches, reflective floor, gold dust,
+         wordmark) — CSS-only so it's instant and cheap on low-powered phones -->
+    <div class="scene1" id="scene1">
+      <canvas class="scene1-gl" id="scene1GL"></canvas>
+      <div class="scene1-camera">
+        <div class="scene1-rays"><span></span><span></span><span></span><span></span></div>
+        <div class="scene1-arches"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="scene1-floor"></div>
+        <div class="scene1-particles" id="scene1Particles"></div>
+        <div class="scene1-logo" id="scene1Logo">AuraBlend</div>
+        <div class="scene1-sweep" id="scene1Sweep"></div>
+      </div>
+    </div>
+    <div class="pfWrap" id="pfw1">
+      <!-- pf-bg is no longer rendered (see extra.css) now that pf-fg is true full-bleed
+           cover with no gaps to fill; kept as an empty, unloaded element only so no
+           other script needs to change. preload="none" + no src stops it from ever
+           downloading or decoding a second copy of the clip. -->
+      <video class="pf-bg" id="pfc1bg" muted playsinline preload="none"></video>
+      <!-- MOBILE FIX (2026-12-22): no "src" attribute here on purpose — the browser's
+           HTML pre-scanner fetches a literal src= the instant it's parsed, before any
+           JS runs, so putting one here would always download the desktop clip even on
+           phones. Instead the real, single, device-correct source is chosen and set by
+           chooseVideoSource() at the very top of script.js, before anything else runs.
+           data-mobile-src is a 9:16 portrait re-composition — NOT a crop of clip1.mp4 —
+           that does not exist yet (see VIDEO_MOBILE_ASSETS_NEEDED.md). Until a real file
+           is placed at that path, data-mobile-src 404s and the code below falls back to
+           the desktop clip automatically, so nothing breaks in the meantime. -->
+      <video class="pf-fg" id="pfc1" data-desktop-src="images/animations/clip1.mp4" data-mobile-src="images/animations/clip1_mobile.mp4" muted playsinline autoplay preload="auto"></video>
+    </div>
+    <div class="pfWrap" id="pfw2">
+      <video class="pf-bg" id="pfc2bg" muted playsinline preload="none"></video>
+      <video class="pf-fg" id="pfc2" data-desktop-src="images/animations/clip2.mp4" data-mobile-src="images/animations/clip2_mobile.mp4" muted playsinline preload="metadata"></video>
+      <div class="pf-vignette"></div>
+      <div class="pf-shine" id="pf2Shine"></div>
+      <div class="scene1-particles" id="scene3Particles"></div>
+    </div>
+  </div>
+
+  <div class="hero-copy" id="heroCopy">
+    <span class="logo-ring big" id="heroBadge"><img src="images/logo.png" alt="AuraBlend logo"></span>
+    <h1 class="brandname split" id="brandName" aria-label="AuraBlend"><em>Aura</em><strong>Blend</strong></h1>
+    <p class="tag">Nourishing nature · Enriching life</p>
+    <p class="prod">Moringa Seed Choco Spread</p>
+    <p class="sub">Six natural ingredients. One spread.<br>No added preservatives, artificial colours or flavours.</p>
+    <div class="cta">
+      <a href="products.html" class="btn gold">Book Your Order →</a>
+      <a href="#ingredients" class="btn ghost-btn">See what's inside</a>
+    </div>
+  </div>
+
+  <div class="hero-right" id="heroRight">
+    <div class="bread-wrap" id="breadWrap">
+      <div class="pcake" id="pcake"><img loading="lazy" class="pf" src="images/story/p0.webp" alt="" decoding="async"><img loading="lazy" class="pf" src="images/story/p1.webp" alt="" decoding="async"><img loading="lazy" class="pf" src="images/story/p2.webp" alt="" decoding="async"><img loading="lazy" class="pf" src="images/story/p3.webp" alt="" decoding="async"><img loading="lazy" class="pf" src="images/story/p4.webp" alt="" decoding="async"><img loading="lazy" class="pf" src="images/story/p5.webp" alt="" decoding="async"><img loading="lazy" class="pf" src="images/story/p6.webp" alt="" decoding="async"><img loading="lazy" class="pf" src="images/story/p7.webp" alt="" decoding="async"></div>
+      <div class="bread-3d" id="bread3d">
+        <svg id="breadSvg" viewBox="-60 -10 420 320" aria-label="Bread slice with chocolate spread being applied">
+          <defs>
+            <path id="breadShape" d="M70 272 C52 272 44 262 44 244 L44 160 C20 156 8 138 10 112 C12 74 44 46 90 40 C128 36 172 36 210 40 C256 46 288 74 290 112 C292 138 280 156 256 160 L256 244 C256 262 248 272 230 272 Z"/>
+            <path id="crumbShape" transform="translate(150 156) scale(.87) translate(-150 -156)" d="M70 272 C52 272 44 262 44 244 L44 160 C20 156 8 138 10 112 C12 74 44 46 90 40 C128 36 172 36 210 40 C256 46 288 74 290 112 C292 138 280 156 256 160 L256 244 C256 262 248 272 230 272 Z"/>
+            <clipPath id="crumbClip"><use href="#crumbShape"/></clipPath>
+            <linearGradient id="gCrust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3a65a"/><stop offset=".55" stop-color="#c47f33"/><stop offset="1" stop-color="#9c5a1f"/></linearGradient>
+            <radialGradient id="gCrumb" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fbeac0"/><stop offset="1" stop-color="#ecc98a"/></radialGradient>
+            <radialGradient id="gChoc" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#6a3820"/><stop offset=".6" stop-color="#4a2514"/><stop offset="1" stop-color="#33180c"/></radialGradient>
+            <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .62  0 0 0 0 .42  0 0 0 0 .18  0 0 0 1.1 -.5"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+            <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="12" result="d"/><feGaussianBlur in="d" stdDeviation="1.1"/></filter>
+            <filter id="kshadow" x="-20%" y="-60%" width="140%" height="240%"><feDropShadow dx="3" dy="8" stdDeviation="4" flood-color="#2a1005" flood-opacity=".4"/></filter>
+            <mask id="spreadMask" maskUnits="userSpaceOnUse" x="-60" y="-10" width="420" height="320">
+              <path id="strokePath" pathLength="1000" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)" stroke-dasharray="1000" stroke-dashoffset="1000"
+                d="M48 226 H252 Q268 208 252 190 H48 Q32 172 48 154 H252 Q268 136 252 118 H48 Q32 100 48 82 H252"/>
+            </mask>
+          </defs>
+          <ellipse cx="150" cy="282" rx="125" ry="12" fill="#2a1005" opacity=".22"/>
+          <use href="#breadShape" fill="url(#gCrust)"/>
+          <use href="#breadShape" fill="none" stroke="#f3c47a" stroke-opacity=".55" stroke-width="2"/>
+          <use href="#crumbShape" fill="url(#gCrumb)"/>
+          <use href="#crumbShape" fill="#fff" filter="url(#grain)" opacity=".8"/>
+          <g clip-path="url(#crumbClip)"><g mask="url(#spreadMask)">
+            <rect x="-60" y="-10" width="420" height="320" fill="url(#gChoc)"/>
+            <ellipse cx="110" cy="120" rx="70" ry="38" fill="#fff" opacity=".13" filter="url(#rough)"/>
+            <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".07">
+              <path d="M60 220 Q150 206 240 222" stroke-width="7"/><path d="M62 186 Q150 172 240 188" stroke-width="6"/>
+              <path d="M62 150 Q150 136 240 152" stroke-width="7"/><path d="M62 114 Q150 100 240 116" stroke-width="6"/>
+              <path d="M70 86 Q150 76 236 88" stroke-width="5"/>
+            </g>
+            <g fill="none" stroke="#1c0b05" stroke-linecap="round" opacity=".12">
+              <path d="M54 236 Q150 224 248 238" stroke-width="5"/><path d="M54 200 Q150 190 248 202" stroke-width="5"/>
+              <path d="M54 164 Q150 154 248 166" stroke-width="5"/><path d="M54 128 Q150 118 248 130" stroke-width="5"/>
+            </g>
+          </g></g>
+          <g id="hKnife" filter="url(#kshadow)"><use href="#knifeArt" x="0" y="0" width="320" height="64"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-girl" id="heroGirl">
+      <div class="hg-glow"></div>
+      <div class="hg-3d" id="hg3d">
+        <div class="hg-frames" id="hgFrames">
+          <img class="hg-f" src="images/hero/g1.webp" width="1024" height="1024" alt="Girl showing AuraBlend Moringa Seed Choco Spread">
+          <img class="hg-f" src="images/hero/g2.webp" width="1024" height="1024" alt="" decoding="async">
+          <img class="hg-f" src="images/hero/g3.webp" width="1024" height="1024" alt="" decoding="async">
+          <img class="hg-f" src="images/hero/g4.webp" width="1024" height="1024" alt="" decoding="async">
+          <img class="hg-f" src="images/hero/g5.webp" width="1024" height="1024" alt="" decoding="async">
+          <img class="hg-f" src="images/hero/g6.webp" width="1024" height="1024" alt="" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#spread" class="scroll-hint" id="scrollHint" aria-label="Scroll down"><span></span></a>
+  <button class="replay" id="replay" title="Replay animation">↻</button>
+</section>
+
+<!-- PAGE 2 : KID CATCHES THE KNIFE -->
+<section class="page kidpage" id="spread">
+  <div class="tear" data-from="#2a150d"></div>
+  <div class="k-table" id="kTable"></div>
+  <div class="k-left">
+    <p class="eyebrow rv">Spread happiness</p>
+    <h2 class="rv">Little hands. <em>Big smiles.</em></h2>
+    <p class="lead rv">Six natural ingredients blend into one silky jar &mdash; ready to spread on bread, pancakes and every happy morning.</p>
+    <ul class="legend" id="legend">
+      <li data-k="moringa"><i class="chip moringa"></i>Moringa Seed Kernel</li>
+      <li data-k="cashew"><img src="images/nuts/n4.png" alt="">Cashew</li>
+      <li data-k="almond"><img src="images/nuts/n1.png" alt="">Almond</li>
+      <li data-k="palm"><i class="chip palm"></i>Palm Candy</li>
+      <li data-k="cocoa"><i class="chip cocoa"></i>Cocoa Powder</li>
+      <li data-k="butter"><i class="chip butter"></i>Cocoa Butter</li>
+    </ul>
+  </div>
+  <div class="k-scene" id="kScene">
+    <div class="k-tilt" id="kTilt">
+      <img class="k-img" id="kImg" src="images/kid/scene.webp" alt="Smiling girl spreading AuraBlend Moringa Seed Choco Spread on bread">
+      <img class="k-knife" id="kKnife" src="images/kid/knife_baked.png" alt="">
+      <div class="catch-fx" id="catchFx"></div>
+      <div class="jar2" id="jar2">
+        <img class="j-ghost" src="images/kid/jar.webp" alt="">
+        <img class="j-full" id="jFull" src="images/kid/jar.webp" alt="AuraBlend Moringa Seed Choco Spread jar">
+        <img class="j-lid" id="jLid" src="images/kid/jar.webp" alt="">
+        <div class="j-glow" id="jGlow"></div>
+      </div>
+      <div class="orbit" id="orbit"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 : KIDS PROMO -->
+<section class="page kids3" id="family">
+  <div class="tear" data-from="#efce90"></div>
+  <div class="k3-dust" aria-hidden="true"><i style="left:7%;top:11%;animation-delay:-0.0s"></i><i style="left:44%;top:64%;animation-delay:-0.7s"></i><i style="left:81%;top:26%;animation-delay:-1.4s"></i><i style="left:21%;top:79%;animation-delay:-2.1s"></i><i style="left:58%;top:41%;animation-delay:-2.8s"></i><i style="left:95%;top:3%;animation-delay:-3.5s"></i><i style="left:35%;top:56%;animation-delay:-4.2s"></i><i style="left:72%;top:18%;animation-delay:-4.9s"></i><i style="left:12%;top:71%;animation-delay:-5.6s"></i><i style="left:49%;top:33%;animation-delay:-6.3s"></i><i style="left:86%;top:86%;animation-delay:-7.0s"></i><i style="left:26%;top:48%;animation-delay:-7.7s"></i><i style="left:63%;top:10%;animation-delay:-8.4s"></i><i style="left:3%;top:63%;animation-delay:-9.1s"></i></div>
+  <div class="k3-head">
+    <h2>Little smiles, big spoonfuls</h2>
+    <p>AuraBlend Moringa Seed Choco Spread, shared between friends.</p>
+  </div>
+  <div class="k3-stage" id="famStage" style="--r:1.4950" data-jx="0.3664" data-jy="0.3330" data-jw="0.0665" role="img" aria-label="Children opening, tasting and sharing AuraBlend Choco Spread"><img src="images/kid/s3-f0.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f1.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f2.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f3.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f4.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f5.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f6.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f7.webp" alt="" width="1504" height="1006" decoding="async"><img src="images/kid/s3-f8.webp" alt="" width="1504" height="1006" decoding="async"></div>
+</section>
+
+<!-- PAGE 2 : INGREDIENTS -->
+<section class="page cream" id="ingredients">
+  <div class="tear" data-from="#2a150d"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">What's inside</p>
+    <h2 class="rv">Six natural ingredients. <em>One spread.</em></h2>
+    <p class="lead rv">Nutritious blend of nature &amp; taste — no added preservatives, artificial colours or flavours.</p>
+    <div class="grid ing">
+      <article class="card rv"><img loading="lazy" src="images/ing/moringa.png" alt="Moringa seed kernel"><h3>Moringa Seed Kernel</h3><p>Rich in protein, vitamins and antioxidants</p></article>
+      <article class="card rv"><img loading="lazy" src="images/ing/cashew.png" alt="Cashew"><h3>Cashew</h3><p>Adds natural creaminess and good fats</p></article>
+      <article class="card rv"><img loading="lazy" src="images/ing/almond.png" alt="Almond"><h3>Almond</h3><p>Rich in vitamin E and healthy nutrients</p></article>
+      <article class="card rv"><img loading="lazy" src="images/ing/palm.png" alt="Palm candy"><h3>Palm Candy <small>(Jaggery)</small></h3><p>Natural sweetener with minerals</p></article>
+      <article class="card rv"><img loading="lazy" src="images/ing/cocoa.png" alt="Cocoa powder"><h3>Cocoa Powder</h3><p>Rich chocolate flavour and antioxidants</p></article>
+      <article class="card rv"><img loading="lazy" src="images/ing/butter.png" alt="Cocoa butter"><h3>Cocoa Butter</h3><p>Gives smooth, creamy texture</p></article>
+    </div>
+    <div class="bowl-row" id="bowlRow">
+        <div class="bowl-stage rv" id="bowlStage"><canvas id="bowlCv" width="1026" height="1072"></canvas><p class="bowl-cap" id="bowlCap">All six blended into one silky spread ✨</p></div>
+    <aside class="bowl-info" id="bowlInfo">
+      <span class="bi-pill">🌿 Why AuraBlend is the healthy choice</span>
+      <h3>Real food in every <em>spoonful</em></h3>
+      <ul class="bi-list">
+        <li><b>18.88 g</b><span>Protein per 100 g — from moringa seed kernel, cashew &amp; almond</span></li>
+        <li><b>11.05 g</b><span>Dietary fibre per 100 g for everyday goodness</span></li>
+        <li><b>80%</b><span>Nuts — slow-ground into a silky, buttery spread</span></li>
+        <li><b>15%</b><span>Palm-candy jaggery instead of refined white sugar</span></li>
+      </ul>
+      <div class="bi-tags"><span>🚫 No palm oil</span><span>🧪 Trans fat free*</span><span>🌱 No preservatives</span><span>🎨 No artificial colours</span></div>
+    </aside>
+    </div>
+    <div class="pour-layer" id="pourLayer"></div>
+
+  </div>
+</section>
+
+<!-- PAGE 3 : BENEFITS -->
+<section class="page green" id="benefits">
+  <div class="decor" aria-hidden="true"><img loading="lazy" class="dc dc-tr1" src="images/ing/almond.png" alt=""><img loading="lazy" class="dc dc-tr2" src="images/ing/cashew.png" alt=""><img loading="lazy" class="dc dc-bl1" src="images/ing/cashew.png" alt=""><img loading="lazy" class="dc dc-bl2" src="images/ing/moringa.png" alt=""><img loading="lazy" class="dc dc-bl3" src="images/ing/almond.png" alt=""></div>
+  <div class="tear" data-from="#fbf4e6"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Good for you</p>
+    <h2 class="rv">A nutritious blend of <em>nature &amp; taste</em></h2>
+    <div class="grid ben">
+      <article class="pill rv"><span>🌱</span>Rich in Plant Protein</article>
+      <article class="pill rv"><span>⚡</span>Good Source of Healthy Fats</article>
+      <article class="pill rv"><span>🛡️</span>Antioxidant Rich</article>
+      <article class="pill rv"><span>❤️</span>Supports Heart Health</article>
+      <article class="pill rv"><span>🧠</span>Supports Brain Function</article>
+      <article class="pill rv"><span>🌿</span>Made with Natural Ingredients</article>
+    </div>
+    <div class="checks">
+      <span class="chk rv">✔ No Added Preservatives</span>
+      <span class="chk rv">✔ No Artificial Colours or Flavours</span>
+      <span class="chk rv">✔ 100% Natural Ingredients</span>
+      <span class="chk rv">✔ Suitable for All Age Groups</span>
+      <span class="chk rv">✔ Delicious &amp; Healthy</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5 : ENJOY -->
+<section class="page yellow" id="enjoy">
+  <div class="tear" data-from="#2a150d"></div>
+  <div class="dw-wrap">
+    <h2>Delicious ways to enjoy</h2>
+    <div class="dw-grid">
+      <article class="dw-card"><canvas width="400" height="420" role="img" aria-label="Spread on Bread: Golden toast, silky spread."></canvas><h3>Spread on Bread</h3><p>Golden toast, silky spread.</p></article>
+      <article class="dw-card"><canvas width="400" height="420" role="img" aria-label="With Pancakes: Stack ’em up with goodness."></canvas><h3>With Pancakes</h3><p>Stack ’em up with goodness.</p></article>
+      <article class="dw-card"><canvas width="400" height="420" role="img" aria-label="Dip with Fruits: Strawberries, pure delight."></canvas><h3>Dip with Fruits</h3><p>Strawberries, pure delight.</p></article>
+      <article class="dw-card"><canvas width="400" height="420" role="img" aria-label="Add to Smoothies: Blend it in for a power boost."></canvas><h3>Add to Smoothies</h3><p>Blend it in for a power boost.</p></article>
+      <article class="dw-card"><canvas width="400" height="420" role="img" aria-label="Use in Desserts: Swirl it into your treats."></canvas><h3>Use in Desserts</h3><p>Swirl it into your treats.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6 : EXPORT -->
+<section class="exp" id="export">
+<svg class="ex-gold" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C14 24 16 6 34 0"/><path d="M36 100C62 98 80 86 100 62"/></svg>
+<img class="ex-c tl" src="images/export/tl.webp" alt="" loading="lazy"><img class="ex-c tr" src="images/export/tr.webp" alt="" loading="lazy"><img class="ex-c bl" src="images/export/bl.webp" alt="" loading="lazy"><img class="ex-c br" src="images/export/br.webp" alt="" loading="lazy">
+<div class="ex-in"><p class="ex-eye">Ideal for export orders</p><h2>Packed with care, <em>ready for the world</em></h2>
+<div class="ex-grid"><article><img src="images/export/box.webp" alt="" loading="lazy"><h3>Custom packaging</h3><p>Custom packaging design available</p></article><article><img src="images/export/globe.webp" alt="" loading="lazy"><h3>Global standards</h3><p>Suitable for international food safety standards</p></article><article><img src="images/export/check.webp" alt="" loading="lazy"><h3>Export-ready</h3><p>FSSAI compliant and export-ready</p></article><article><img src="images/export/tag.webp" alt="" loading="lazy"><h3>Private label</h3><p>Bulk orders &amp; private labelling available</p></article></div>
+<ul class="ex-badges"><li>FSSAI</li><li>Made in India</li><li>Natural Ingredients</li><li>No Artificial Colours &amp; Flavours</li><li>No Added Preservatives</li></ul>
+<a href="#" class="ex-wa" data-wa="Hi AuraBlend! I would like to enquire about bulk / export / private-label orders for the Moringa Seed Choco Spread.">Bulk / Export enquiry on WhatsApp →</a></div>
+</section>
+
+<div class="order-band"><div><h3>Taste the goodness today</h3><p>Fresh jars, delivered pan-India.</p></div><a href="products.html" class="btn gold">Order Now →</a></div>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a href="admin/login.html" class="foot-logo" aria-label="Admin login" title="AuraBlend"><span class="logo-ring huge"><img src="images/logo.png" alt="AuraBlend"></span></a>
+      <h3>AuraBlend™</h3>
+      <p>Natural goodness for a healthier tomorrow</p>
+      <div class="foot-badges">
+        <span>🌿 Natural</span>
+        <span>🇮🇳 Made in India</span>
+        <span>✅ FSSAI</span>
+        <span>🚫 No Preservatives</span>
+      </div>
+    </div>
+    <div class="foot-links"><h4>Quick Links</h4><a href="index.html">Home</a><a href="index.html#ingredients">Ingredients</a><a href="products.html">Products</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></div>
+    <div class="foot-product">
+      <h4>Product</h4>
+      <p>Moringa Seed Choco Spread</p>
+      <p>200 g · Glass Jar</p>
+      <p>Shelf life: 6 months (unopened)</p>
+      <p>Store in cool, dry place</p>
+      <div class="foot-cert">
+        <img src="images/logo.png" alt="AuraBlend" style="width:36px;border-radius:50%;background:#fff;padding:3px">
+        <span>FSSAI Compliant · Export Ready</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom"><a href="#top" class="totop">↑ Back to top</a>
+    <p>© 2026 AuraBlend™. All rights reserved. | Moringa Seed Choco Spread</p>
+  </div>
+</footer>
+
+<div class="fly-knife" id="flyKnife" aria-hidden="true"><svg viewBox="0 0 320 64"><use href="#knifeArt" width="320" height="64"/></svg></div>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head"><h3>Your cart</h3><button id="closeCart" aria-label="Close">✕</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot">
+    <div class="total sub"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+    <div class="total">Total <b id="total">₹0</b></div>
+    <a href="checkout.html" class="btn gold full" id="checkout">Proceed to Checkout →</a>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<!-- Scene 1 only: three.js (free, open-source, CDN, no account/API key) powers the
+     real WebGL luxury-studio brand intro. If it fails to load or the device has no
+     WebGL, scene1-webgl.js reports itself unsupported and script.js automatically
+     falls back to the existing CSS-only Scene 1 below — Scenes 2/3 are unaffected
+     either way. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene1-webgl.js?v=20261223"></script>
+<script src="common.js?v=20261223"></script>
+<script src="script.js?v=20261223"></script>
+<script src="extra.js?v=20261223"></script>
+<script src="v13.js?v=20261223"></script>
+<script src="section3.js?v=20261223"></script>
+<script src="benefits.js?v=20261223"></script>
+<script src="enjoy.js?v=20261223"></script>
+<script src="upgrade.js?v=20261223"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* ===== AuraBlend v13 – overrides loaded last ===== */
+
+/* ---- hero: bigger pancake + compact mobile hero so jar, title and pancake fit one screen ---- */
+.hero-right .bread-wrap,.bread-wrap{width:min(440px,29vw)!important}
+@media(max-width:900px){
+  :root{--jw:min(168px,42vw,21svh)}
+  .hero{height:100svh!important;min-height:620px;padding:68px 0 30px!important;gap:0!important;justify-content:space-between!important}
+  .hero-copy .logo-ring.big,.hero-copy .sub{display:none}
+  .hero-copy .brandname{font-size:clamp(2.5rem,13vw,3.5rem)!important;margin:0!important}
+  .hero-copy .tag{margin:4px 0!important;font-size:.7rem!important}
+  .hero-copy .prod{font-size:1.1rem!important;margin:2px 0 0!important}
+  .hero-copy .cta{margin-top:10px!important;gap:8px!important}
+  .hero-copy .cta .btn{padding:11px 16px!important;font-size:.85rem!important}
+  .hero-right{min-height:0!important;flex:0 0 auto}
+  .hero-right .bread-wrap,.bread-wrap{width:min(250px,64vw)!important}
+  .scroll-hint{bottom:10px!important}
+  .replay{bottom:14px!important}
+}
+
+/* ---- marquee under the family section: moves right -> left on its own ---- */
+.mq{overflow:hidden;white-space:nowrap;background:#2a150d;padding:20px 0}
+.mq div{display:inline-flex;align-items:center;font:700 clamp(30px,5.4vw,76px)/1 "Cormorant Garamond",serif;animation:mqMove 38s linear infinite;transform:none!important}
+.mq:hover div{animation-play-state:paused}
+@keyframes mqMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq div span{flex:none}
+
+/* ---- section 4: the bowl slides to the left, product details appear on the right ---- */
+.bowl-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);margin:54px auto 0;max-width:1100px}
+.bowl-row .bowl-stage{margin:0 auto!important;width:min(520px,100%)!important;transition:transform 1.2s cubic-bezier(.65,0,.2,1)}
+.bowl-row:not(.split) .bowl-stage{transform:translateX(calc(50% + clamp(12px,2vw,32px)))}
+.bowl-info{opacity:0;transform:translateX(60px);transition:opacity .9s .5s,transform 1s .5s cubic-bezier(.2,.9,.2,1);pointer-events:none}
+.bowl-row.split .bowl-info{opacity:1;transform:none;pointer-events:auto}
+.bi-pill{display:inline-block;background:#2a150d;color:#f0c46a;font-size:.78rem;font-weight:600;letter-spacing:.05em;padding:8px 16px;border-radius:30px}
+.bowl-info h3{font:700 clamp(1.9rem,3.2vw,2.8rem)/1.1 "Cormorant Garamond",serif;color:#3b1d10;margin:16px 0 20px}
+.bowl-info h3 em{color:#b9792f}
+.bi-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.bi-list li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:#fffaf0;border:1px solid #e6c88b;border-radius:16px;padding:12px 16px;box-shadow:0 8px 18px #7a4a1a14;text-align:left}
+.bi-list b{font:700 1.7rem/1 "Cormorant Garamond",serif;color:#8a4a18}
+.bi-list span{font-size:.93rem;line-height:1.45;color:#4a2a16}
+.bi-tags{display:flex;flex-wrap:wrap;gap:8px}
+.bi-tags span{background:#e9f3dc;color:#2d5a22;border-radius:30px;padding:7px 13px;font-size:.8rem;font-weight:600}
+@media(max-width:820px){
+  .bowl-row{grid-template-columns:1fr;gap:18px;margin-top:34px}
+  .bowl-row:not(.split) .bowl-stage{transform:none}
+  .bowl-info{transform:translateY(30px);text-align:center}
+  .bi-list li{grid-template-columns:78px 1fr}
+  .bi-tags{justify-content:center}
+}
+
+/* ---- green sections: fixed corner decorations (top-right + bottom-left) instead of scattered nuts ---- */
+.page.green{position:relative;overflow:hidden}
+.page.green .decor{position:absolute;inset:0;pointer-events:none;z-index:0}
+.page.green .wrap{position:relative;z-index:2}
+.decor .dc{position:absolute;height:auto;filter:drop-shadow(0 14px 14px #0006);animation:dcFloat 7s ease-in-out infinite alternate}
+.dc-tr1{top:-18px;right:-30px;width:clamp(130px,15vw,230px);transform:rotate(28deg)}
+.dc-tr2{top:clamp(90px,12vw,190px);right:clamp(8px,2vw,40px);width:clamp(60px,7vw,110px);animation-delay:-2s!important;transform:rotate(-14deg)}
+.dc-bl1{bottom:-22px;left:-28px;width:clamp(130px,15vw,230px);transform:rotate(-24deg);animation-delay:-1s!important}
+.dc-bl2{bottom:clamp(70px,9vw,150px);left:clamp(4px,1.2vw,26px);width:clamp(60px,7vw,110px);animation-delay:-3s!important;transform:rotate(20deg)}
+.dc-bl3{bottom:6px;left:clamp(120px,14vw,220px);width:clamp(56px,6vw,96px);animation-delay:-4s!important;transform:rotate(8deg)}
+@keyframes dcFloat{to{translate:0 -12px;rotate:4deg}}
+@media(max-width:700px){.dc-tr1,.dc-bl1{width:130px}.dc-tr2,.dc-bl2{width:70px}.dc-bl3{width:60px;left:110px}.page.green .decor{opacity:.85}}
+
+.page.green .wrap{padding-bottom:clamp(70px,9vw,120px)}
+.checks{justify-content:flex-start}
+
+/* softer word highlight (was almost invisible before it lit up) */
+.hlsec .w{opacity:.4;transform:none}
+.hlsec .w.on{opacity:1}
+/* bowl info numbers must not wrap */
+.bi-list b{white-space:nowrap;font-size:clamp(1.3rem,2.2vw,1.7rem)}
+@media(max-width:820px){.bi-list li{grid-template-columns:92px 1fr}}
+
+/* ---- enjoy cards: natural motion instead of cut-out pictures sliding over the photo ---- */
+.ej1 .ejt,.ej3 .ejt{display:none}
+.ej1 .smear{left:14%;top:46%;width:60%;height:15%;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#8a4a28,#3a1b0d 72%);opacity:0;transform-origin:0 50%;transform:scaleX(0) rotate(-6deg);animation:smr 3.6s ease-in-out infinite;filter:blur(.4px)}
+.ej1 .kn1{left:6%;top:30%;width:52%;height:auto;transform-origin:92% 60%;filter:drop-shadow(0 10px 8px #2a150d66);animation:kn1 3.6s ease-in-out infinite}
+@keyframes kn1{0%{transform:translate(-8%,-12%) rotate(-16deg)}18%{transform:translate(0,0) rotate(-6deg)}62%{transform:translate(38%,8%) rotate(-4deg)}80%{transform:translate(44%,-8%) rotate(-18deg);opacity:1}100%{transform:translate(-8%,-12%) rotate(-16deg)}}
+@keyframes smr{0%,14%{opacity:0;transform:scaleX(0) rotate(-6deg)}20%{opacity:.95}62%{opacity:.95;transform:scaleX(1) rotate(-4deg)}90%{opacity:.95;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+.ej4 .straw{left:62%;top:-6%;width:5.5%;height:62%;border-radius:6px;background:repeating-linear-gradient(135deg,#fff 0 9px,#e8453c 9px 18px);box-shadow:0 8px 10px #2a150d55,inset -2px 0 3px #0003;transform-origin:50% 100%;animation:strirr 2.8s ease-in-out infinite}
+@keyframes strirr{0%,100%{transform:rotate(-14deg) translateX(-8px)}25%{transform:rotate(4deg) translateX(10px)}50%{transform:rotate(14deg) translateX(-4px)}75%{transform:rotate(-2deg) translateX(8px)}}
+.ej-head{max-width:880px!important}
+.ej-head h2{white-space:nowrap;font-size:clamp(2rem,5.4vw,4rem)!important}
+@media(max-width:600px){.ej-head h2{white-space:normal}}
+
+/* ---- product page: Special Price Offers (tiered combo pricing) ---- */
+.offers{margin:18px 0 22px}
+.offers h4{font:700 1rem Poppins,sans-serif;color:var(--choco);margin:0 0 10px;letter-spacing:.02em}
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ocard{position:relative;display:flex;flex-direction:column;gap:3px;background:#fff;border:1.5px solid #e7d9bd;border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--choco);transition:.2s;box-shadow:0 6px 16px #4a251410}
+.ocard:hover{border-color:#d9b36a;transform:translateY(-2px)}
+.ocard.on{border-color:var(--gold,#c8893b);background:#fff8e9;box-shadow:0 10px 24px #c8893b33}
+.ocard.best{border-color:#c8893b}
+.ocard b{font:700 1.05rem "Cormorant Garamond",serif}
+.ocard .otag{position:absolute;top:-11px;right:12px;background:#2d5a22;color:#eaf7de;font-size:.65rem;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:20px}
+.ocard .opct{position:absolute;top:10px;right:12px;background:#e9f3dc;color:#2d5a22;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:20px}
+.ocard .oprice{font:700 1.5rem/1 "Cormorant Garamond",serif;color:#8a4a18;margin-top:2px}
+.ocard .omrp{font-size:.72rem;opacity:.65;text-decoration:line-through;text-decoration-color:#0003}
+.ocard .omrp::before{content:""}
+.ocard .oeach{font-size:.72rem;opacity:.7}
+.pd-mrp{font-size:1.1rem;opacity:.55;margin-left:6px}
+@media(max-width:480px){.offer-grid{grid-template-columns:1fr 1fr}.ocard{padding:12px}}
+
+/* keep the green-section headline clear of the top-right corner decoration on phones */
+@media(max-width:700px){
+  .page.green h2{max-width:70%}
+  .page.green .dc-tr1{top:-10px;right:-36px;opacity:.8}
+  .page.green .dc-tr2{display:none}
+}

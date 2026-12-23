@@ -1,0 +1,14 @@
+.kids3{flex-direction:column;justify-content:center;gap:28px;min-height:100vh;min-height:100svh;padding:104px 2vw max(24px,env(safe-area-inset-bottom));overflow:hidden;
+ background:radial-gradient(ellipse 70% 50% at 50% 62%,#fffaf0,transparent 72%),linear-gradient(#fbf3e2,#ecd5a4 72%,#c99457)}
+.k3-head{position:relative;z-index:2;text-align:center;color:#2a150d}
+.k3-head h2{font:700 clamp(2.1rem,5vw,4rem)/1.05 'Cormorant Garamond',serif;margin:0 0 8px}
+.k3-head p{font:400 clamp(.9rem,1.3vw,1.05rem)/1.5 Poppins,sans-serif;color:#6b3720;max-width:34ch;margin:0 auto}
+.k3-stage{position:relative;z-index:2;cursor:pointer;aspect-ratio:var(--r);width:min(100%,1200px,calc((100svh - 290px) * var(--r)))}
+.k3-stage img{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 14px 14px #4a261638)}
+.k3-stage img:first-child,.k3-stage.play img{opacity:0}
+.k3-stage img.cur,.k3-stage:not(.play) img:first-child{opacity:1}
+.k3-dust{position:absolute;inset:0;pointer-events:none}
+.k3-dust i{position:absolute;width:6px;height:6px;border-radius:50%;background:#c99a3e;box-shadow:0 0 14px 4px #f3d27a80;animation:k3dust 9s ease-in-out infinite;opacity:.2}
+@keyframes k3dust{50%{transform:translateY(-34px);opacity:.8}}
+.k3-flyer{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transform-origin:50% 52%;will-change:transform;filter:drop-shadow(0 12px 12px #2a150d55)}
+@media (prefers-reduced-motion:reduce){.k3-dust i{animation:none}}

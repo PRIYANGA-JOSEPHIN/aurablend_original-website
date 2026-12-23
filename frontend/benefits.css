@@ -1,0 +1,15 @@
+.nb-bit{position:absolute;left:0;top:0;pointer-events:none;z-index:1;will-change:transform,opacity}
+i.nb-bit{width:5px;height:5px;border-radius:50%;background:#f3d27a;box-shadow:0 0 10px 3px #f3d27a80}
+@media (max-width:700px){
+ #benefits{min-height:0;padding:76px 18px 40px;display:block}
+ #benefits .wrap{padding-bottom:104px;text-align:center}
+ #benefits .eyebrow{font:700 clamp(2.2rem,11vw,3rem)/1 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;margin:0 0 10px}
+ #benefits h2{max-width:none;font-size:clamp(1.3rem,6.2vw,1.75rem);line-height:1.25;margin:0 0 20px}
+ #benefits h2 em{display:block;white-space:nowrap}
+ #benefits .grid.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+ #benefits .pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin:0;padding:12px 8px;border-radius:18px;font-size:clamp(.76rem,3.4vw,.88rem);line-height:1.3;text-align:center}
+ #benefits .pill span{font-size:1.4rem;margin:0}
+ #benefits .checks{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:max-content;max-width:100%;margin:20px auto 0;text-align:left}
+ #benefits .chk{margin:0;padding:0;border:0;background:none;box-shadow:none;color:#f6ead2;font-size:clamp(.82rem,3.6vw,.92rem)}
+ #benefits .dc-tr1{width:84px;top:30px;right:-34px;opacity:.6}
+}
